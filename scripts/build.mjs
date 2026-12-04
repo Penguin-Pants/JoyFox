@@ -61,10 +61,7 @@ export async function buildExtension(browser, target) {
   const manifest = JSON.parse(
     await readFile(`manifests/${browser}.json`, "utf8"),
   );
-  await writeFile(
-    `${output}/manifest.json`,
-    JSON.stringify(manifest, null, 2),
-  );
+  await writeFile(`${output}/manifest.json`, JSON.stringify(manifest, null, 2));
   await cp("src/options/options.html", `${output}/options.html`);
   await cp("src/options/options.css", `${output}/options.css`);
   await cp("src/content/content.css", `${output}/content.css`);
